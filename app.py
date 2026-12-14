@@ -173,27 +173,10 @@ if submit_btn:
     with open(model_filename, "rb") as file:
       loaded_pipeline = pickle.load(file)
 
-    ohe = loaded_pipeline["OneHotEncoder"]
-    scaler = loaded_pipeline["StandardScaler"]
-    vc = loaded_pipeline["VC"]
+    sc = loaded_pipeline["SC"]
+    transformed_data = loaded_pipeline["preprocessor"].transform(input_df)
 
-    ohe_cols = list(getattr(ohe, "feature_names_in_", FEATURE_COLS))
-    num_cols = [c for c in FEATURE_COLS if c not in ohe_cols]
-    encoded_arr = ohe.transform(input_df[ohe_cols])
-    encoded_df = pd.DataFrame(
-        encoded_arr,
-        columns=ohe.get_feature_names_out(ohe_cols),
-        index=input_df.index,
-    )
-
-    # Matches training order: non-categorical columns first, then one-hot encoded columns
-    combined_df = pd.concat([input_df[num_cols], encoded_df], axis=1)
-
-    if hasattr(scaler, "feature_names_in_"):
-      combined_df = combined_df[list(scaler.feature_names_in_)]
-
-    scaled_data = scaler.transform(combined_df)
-    prediction_code = vc.predict(scaled_data)[0]
+    prediction_code = sc.predict(transformed_data)[0]
     prediction = "Churn (Yes)" if prediction_code == 1 else "Retain (No)"
 
     st.success(f"Prediction Result: **{prediction}**")
