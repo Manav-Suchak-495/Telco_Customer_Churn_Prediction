@@ -167,7 +167,7 @@ with st.form("prediction_form"):
 
 if submit_btn:
   input_df = pd.DataFrame([input_values])[FEATURE_COLS]
-  model_filename = "Telco_Customer_Churn_Prediction/Churn_Prediction.pkl"
+  model_filename = "Churn_Prediction.pkl"
 
   try:
     with open(model_filename, "rb") as file:
