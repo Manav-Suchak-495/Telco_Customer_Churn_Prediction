@@ -177,7 +177,7 @@ if submit_btn:
     transformed_data = loaded_pipeline["preprocessor"].transform(input_df)
 
     prediction_code = sc.predict(transformed_data)[0]
-    prediction = "Churn (Yes)" if prediction_code == 1 else "Retain (No)"
+    prediction = "Customer Churns" if prediction_code == 1 else "Customer Retained"
 
     st.success(f"Prediction Result: **{prediction}**")
 
