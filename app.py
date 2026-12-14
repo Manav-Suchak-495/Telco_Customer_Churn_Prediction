@@ -173,7 +173,7 @@ if submit_btn:
     with open(model_filename, "rb") as file:
       loaded_pipeline = pickle.load(file)
 
-    sc = loaded_pipeline["SC"]
+    sc = loaded_pipeline["model"]
     transformed_data = loaded_pipeline["preprocessor"].transform(input_df)
 
     prediction_code = sc.predict(transformed_data)[0]
